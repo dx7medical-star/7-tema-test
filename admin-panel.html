@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Ámeliy sabaq №7</title>
+<style>
+:root{--bg:#050a14;--surface:#0d1526;--card:#111d33;--border:#1e3054;--accent:#3b82f6;--accent2:#06b6d4;--text:#e2e8f0;--muted:#64748b;--green:#22c55e;--red:#ef4444;--yellow:#f59e0b;--r:10px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+.ahdr{background:linear-gradient(135deg,#0a1628,#1a2f5a,#0a1628);border-bottom:2px solid var(--border);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:100;}
+.ahdr-l h1{font-weight:700;font-size:17px;color:#fff;}
+.ahdr-l span{font-size:11px;color:var(--accent2);letter-spacing:1px;text-transform:uppercase;display:block;margin-top:2px;}
+.live{display:flex;align-items:center;gap:8px;padding:6px 14px;background:rgba(34,197,94,.1);border:1px solid var(--green);border-radius:50px;font-size:12px;font-weight:600;color:var(--green);}
+.ldot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:lp 1.5s infinite;}
+@keyframes lp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.4)}}
+#fst{font-size:12px;padding:5px 12px;border-radius:6px;border:1px solid var(--border);}
+#fst.ok{color:var(--green);border-color:var(--green);background:rgba(34,197,94,.08);}
+#fst.err{color:var(--red);border-color:var(--red);background:rgba(239,68,68,.08);}
+#fst.load{color:var(--muted);}
+
+.sbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;padding:14px 18px;background:var(--surface);border-bottom:1px solid var(--border);}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;text-align:center;}
+.sc .v{font-weight:700;font-size:24px;line-height:1;margin-bottom:3px;}
+.sc .l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
+.sc.bl .v{color:var(--accent);}
+.sc.cy .v{color:var(--accent2);}
+.sc.gn .v{color:var(--green);}
+.sc.yw .v{color:var(--yellow);}
+.sc.pu .v{color:#8b5cf6;}
+
+.tabs{display:flex;border-bottom:1px solid var(--border);padding:0 16px;background:var(--surface);}
+.tab{padding:10px 16px;background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap;transition:all .2s;}
+.tab.act{color:var(--accent2);border-bottom-color:var(--accent2);}
+.tabp{display:none;}
+.tabp.act{display:block;}
+
+.layout{display:grid;grid-template-columns:1fr 340px;min-height:calc(100vh - 180px);}
+@media(max-width:800px){.layout{grid-template-columns:1fr;}}
+.lpanel{border-right:1px solid var(--border);}
+.rpanel{background:var(--surface);padding:16px;overflow-y:auto;position:sticky;top:180px;max-height:calc(100vh - 180px);}
+
+.sec{padding:14px 16px;}
+.ptitle{font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+
+/* Student cards */
+.stc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px;margin-bottom:9px;transition:border-color .2s;}
+.stc.act{border-color:var(--accent2);}
+.stc.dn{border-color:var(--green);}
+.stt{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;gap:8px;flex-wrap:wrap;}
+.stn{font-weight:700;font-size:14px;}
+.badge{padding:3px 10px;border-radius:50px;font-size:11px;font-weight:600;}
+.badge.a{background:rgba(6,182,212,.15);color:var(--accent2);border:1px solid var(--accent2);}
+.badge.d{background:rgba(34,197,94,.15);color:var(--green);border:1px solid var(--green);}
+
+.agrid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-bottom:7px;}
+.ac{aspect-ratio:1;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--muted);}
+.ac.ck{background:var(--green);border-color:var(--green);color:#fff;}
+.ac.wr{background:var(--red);border-color:var(--red);color:#fff;}
+.ac.pd{background:var(--accent);border-color:var(--accent);color:#fff;}
+.ac.vw{box-shadow:0 0 0 2px var(--yellow);}
+
+.pb{height:3px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:4px;}
+.pf{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--green));transition:width .4s;}
+.pm{font-size:11px;display:flex;justify-content:space-between;color:var(--muted);}
+
+/* Leaderboard */
+.lbe{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin-bottom:7px;}
+.lbe.r1{border-color:#f59e0b;background:rgba(245,158,11,.07);}
+.lbe.r2{border-color:#94a3b8;background:rgba(148,163,184,.04);}
+.lbe.r3{border-color:#f97316;background:rgba(249,115,22,.04);}
+.lbr{font-weight:700;font-size:17px;min-width:26px;text-align:center;}
+.lbi{flex:1;min-width:0;}
+.lbn{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lbm{font-size:11px;color:var(--muted);margin-top:2px;}
+.lbs{font-weight:700;font-size:19px;color:var(--green);}
+
+/* Questions */
+.qrow{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:11px 13px;margin-bottom:7px;display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:10px;}
+.qb{width:32px;height:32px;border-radius:6px;background:rgba(6,182,212,.08);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--accent2);flex-shrink:0;}
+.qt{font-size:12px;color:var(--muted);line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+.qst{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap;}
+.qsp{padding:2px 6px;border-radius:4px;font-size:10px;font-weight:600;}
+.qsp.c{background:rgba(34,197,94,.1);color:var(--green);}
+.qsp.w{background:rgba(239,68,68,.1);color:var(--red);}
+.qsp.n{background:rgba(100,116,139,.08);color:var(--muted);}
+.qans{padding:3px 8px;background:rgba(34,197,94,.1);border:1px solid var(--green);border-radius:5px;font-size:11px;font-weight:700;color:var(--green);white-space:nowrap;}
+
+.empty{text-align:center;padding:50px 20px;color:var(--muted);}
+.empty .ico{font-size:42px;margin-bottom:12px;}
+.empty h3{font-size:15px;margin-bottom:6px;color:var(--text);}
+.empty p{font-size:12px;line-height:1.6;}
+
+#lu{position:fixed;bottom:0;left:0;right:0;font-size:11px;color:var(--muted);padding:6px 18px;background:var(--surface);border-top:1px solid var(--border);z-index:50;text-align:right;}
+</style>
+</head>
+<body>
+
+<div class="ahdr">
+  <div class="ahdr-l">
+    <h1>🏫 O'qituvchi / Admin Panel</h1>
+    <span>Ámeliy sabaq №7 — Real vaqt monitoringi</span>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+    <div class="live"><div class="ldot"></div>JONLI</div>
+    <div id="fst" class="load">🔄 Ulanmoqda...</div>
+  </div>
+</div>
+
+<div class="sbar">
+  <div class="sc bl"><div class="v" id="stot">0</div><div class="l">Jami</div></div>
+  <div class="sc cy"><div class="v" id="sact">0</div><div class="l">Faol</div></div>
+  <div class="sc gn"><div class="v" id="sdon">0</div><div class="l">Topshirdi</div></div>
+  <div class="sc yw"><div class="v" id="savg">—</div><div class="l">O'rtacha</div></div>
+  <div class="sc pu"><div class="v" id="sbst">—</div><div class="l">Eng yuqori</div></div>
+</div>
+
+<div class="tabs">
+  <button class="tab act" onclick="stab('students',this)">👤 Talabalar</button>
+  <button class="tab" onclick="stab('questions',this)">📋 Savollar</button>
+</div>
+
+<div class="layout">
+  <div class="lpanel">
+    <div id="tabp-students" class="tabp act">
+      <div class="sec">
+        <div class="ptitle">👥 Talabalar holati — real vaqt</div>
+        <div id="slist">
+          <div class="empty">
+            <div class="ico">📡</div>
+            <h3>Talabalar kutilmoqda...</h3>
+            <p>Talabalar <strong>student-test.html</strong> ni ochib,<br>ism kiritishi bilanoq shu yerda ko'rinadi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="tabp-questions" class="tabp">
+      <div class="sec">
+        <div class="ptitle">📋 Savollar va to'g'ri javoblar</div>
+        <div id="qlist"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rpanel">
+    <div class="ptitle">🏆 Reyting jadvali</div>
+    <div id="lb"><div style="text-align:center;padding:30px 0;color:var(--muted);font-size:12px;">Natijalar shu yerda ko'rinadi...</div></div>
+  </div>
+</div>
+
+<div id="lu">Oxirgi yangilanish: —</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey:"AIzaSyCqlMkzv6Fs_S7j2Wk7cCg3fwtGRJFPsec",
+  authDomain:"tema-testleri.firebaseapp.com",
+  databaseURL:"https://tema-testleri-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"tema-testleri",
+  storageBucket:"tema-testleri.firebasestorage.app",
+  messagingSenderId:"201642673857",
+  appId:"1:201642673857:web:1395e4d0faad328a94f640"
+});
+var db=firebase.database();
+
+var L=['A','B','C','D'];
+var QC=[1,3,1,3,1,2,1,0,0,1,1,2,3,0,0,3,0,1,3,1];
+var QTXT=[
+  "Diffuziya (I), perfuziya (II), ókpe ventilyaciyası (III) terminlerine sáykes anıqlamalardı belgileń.",
+  "E.Campbell usınısı boyınsha, dem jetispewshiligi (PaO2, PaCO2) anıqlaması.",
+  "Dem jetispewshiligi sindromı rawajlanıwında neshe basqısh parıqlanadı?",
+  "Dem jetispewshiligi keshiwine qaray qanday túrleri parıqlanadı?",
+  "Qandaǵı gaz quramınıń ózgerislerine qaray dem jetispewshiliginiń formaları.",
+  "Ventilyacion dem jetispewshiligine tómendegilerden qaysıları xarakterli?",
+  "Nadurıs pikirdi tabıń.",
+  "Klinik-funkcional kórsetkishler boyınsha dem jetispewshiliginiń neshe tipi?",
+  "Normada qan plazmasında karbonat angidrid hám bikarbonat qatnası neshege teń?",
+  "Kislota-silti jaǵdayınıń qaysı túri dem jetispewshiliginde gúzetilmeydi?",
+  "Sozılmalı dem jetispewshiliginiń keshiwi boyınsha neshe dárejesi bar?",
+  "Ótkir dem jetispewshiliginiń neshe basqıshı parıqlanadı?",
+  "Bas miy hám dem alıw orayınıń gipoksiyasında patologiyalıq dem alıw túrine xarakterli belgi.",
+  "Eufillin dáslep qanday dozada buyırıladı?",
+  "Ventilyacion-perfuzion qatnastı muwapıqlastırıwda qollanılmaydı.",
+  "Ótkir ókpeli júrektiń sozılmalı túrinen parqı.",
+  "Ókpe arteriyasındaǵı sistolik basımnıń joqarı kóteriliwi gipertenziyasına tán belgi.",
+  "Ókpeli júrektiń etiologiyası, keshiwi hám basqıshı boyınsha túrleri.",
+  "Sozılmalı ókpeli júrektiń kompensaciya/dekompensaciya auskultativ belgileri.",
+  "Sozılmalı ókpeli júrekti emlewde tańlaw preparatı."
+];
+
+var students={};
+
+// Connection status
+db.ref('.info/connected').on('value',function(snap){
+  var el=document.getElementById('fst');
+  if(snap.val()===true){
+    el.textContent='✅ Firebase ulandi';el.className='ok';
+  } else {
+    el.textContent='⚠️ Ulanmagan';el.className='err';
+  }
+});
+
+// Real-time listener — barcha talabalarni kuzatish
+db.ref('ameliy7/students').on('value',function(snap){
+  students={};
+  snap.forEach(function(child){
+    var d=child.val();
+    if(d&&d.name) students[d.name]=d;
+  });
+  render();
+  document.getElementById('lu').textContent='Oxirgi yangilanish: '+new Date().toLocaleTimeString('uz');
+});
+
+function calcScore(s){
+  if(!s.answers) return 0;
+  var cr=0;
+  for(var i=0;i<QC.length;i++){if(s.answers[i]===QC[i])cr++;}
+  return cr;
+}
+
+function pad(n){return n<10?'0'+n:String(n);}
+
+function render(){
+  renderStats(); renderStudents(); renderLB(); renderQ();
+}
+
+function renderStats(){
+  var all=Object.values(students);
+  var done=all.filter(function(s){return s.done;});
+  var scores=done.map(function(s){return calcScore(s);});
+  document.getElementById('stot').textContent=all.length;
+  document.getElementById('sact').textContent=all.length-done.length;
+  document.getElementById('sdon').textContent=done.length;
+  if(scores.length>0){
+    document.getElementById('savg').textContent=(scores.reduce(function(a,b){return a+b;},0)/scores.length).toFixed(1);
+    document.getElementById('sbst').textContent=Math.max.apply(null,scores)+'/20';
+  } else {
+    document.getElementById('savg').textContent='—';
+    document.getElementById('sbst').textContent='—';
+  }
+}
+
+function renderStudents(){
+  var sl=document.getElementById('slist');
+  var all=Object.values(students);
+  if(all.length===0){
+    sl.innerHTML='<div class="empty"><div class="ico">📡</div><h3>Talabalar kutilmoqda...</h3><p>Talabalar testni boshlaganda real vaqtda ko\'rinadi.</p></div>';
+    return;
+  }
+  all.sort(function(a,b){
+    if(a.done&&!b.done) return -1;
+    if(!a.done&&b.done) return 1;
+    if(a.done&&b.done) return calcScore(b)-calcScore(a);
+    return (b.answeredCount||0)-(a.answeredCount||0);
+  });
+  var h='';
+  all.forEach(function(s){
+    var isDone=!!s.done;
+    var score=calcScore(s);
+    var ac=s.answeredCount||0;
+    var pct=Math.round(score/20*100);
+    var tl=s.timeLeft!==undefined?Math.floor(s.timeLeft/60)+':'+pad(s.timeLeft%60):'—';
+
+    var cells='';
+    for(var i=0;i<20;i++){
+      var a=s.answers?s.answers[i]:null;
+      var vw=(s.currentQ===i&&!isDone)?' vw':'';
+      var cls='ac';
+      if(a!==null&&a!==undefined){
+        if(isDone) cls+=(a===QC[i]?' ck':' wr');
+        else cls+=' pd';
+      }
+      cls+=vw;
+      var lbl=(a!==null&&a!==undefined)?L[a]:(i+1);
+      cells+='<div class="'+cls+'" title="Savol '+(i+1)+'">'+lbl+'</div>';
+    }
+
+    h+='<div class="stc '+(isDone?'dn':'act')+'">'
+      +'<div class="stt"><div class="stn">👤 '+s.name+'</div>'
+      +'<span class="badge '+(isDone?'d':'a')+'">'+(isDone?'✅ Topshirdi':'🔵 Jarayonda')+'</span></div>'
+      +'<div style="font-size:11px;color:var(--muted);margin-bottom:7px;display:flex;gap:12px;flex-wrap:wrap;">'
+      +'<span>📝 '+ac+'/20</span>'
+      +(isDone?'<span>🏆 '+score+'/20 ('+pct+'%)</span>':'<span>🎯 Savol '+(s.currentQ!==undefined?s.currentQ+1:'—')+'</span><span>⏱ '+tl+'</span>')
+      +'</div>'
+      +'<div class="agrid">'+cells+'</div>'
+      +'<div class="pb"><div class="pf" style="width:'+(isDone?pct:Math.round(ac/20*100))+'%"></div></div>'
+      +'<div class="pm"><span>'+(isDone?'✅ '+score+' to\'g\'ri  ❌ '+(ac-score)+' xato':ac+'/20 javob berildi')+'</span></div>'
+      +'</div>';
+  });
+  sl.innerHTML=h;
+}
+
+function renderLB(){
+  var lb=document.getElementById('lb');
+  var all=Object.values(students);
+  if(all.length===0){lb.innerHTML='<div style="text-align:center;padding:30px 0;color:var(--muted);font-size:12px;">Natijalar shu yerda...</div>';return;}
+  var sorted=[].concat(all).sort(function(a,b){
+    var as=calcScore(a),bs=calcScore(b);
+    if(bs!==as) return bs-as;
+    return (a.timeTaken||99999)-(b.timeTaken||99999);
+  });
+  var medals=['🥇','🥈','🥉'],rcls=['r1','r2','r3'];
+  var h='';
+  sorted.forEach(function(s,i){
+    var sc=calcScore(s),isDone=!!s.done,ac=s.answeredCount||0;
+    var tt=s.timeTaken?Math.floor(s.timeTaken/60)+'m '+s.timeTaken%60+'s':'—';
+    h+='<div class="lbe '+(rcls[i]||'')+'">'
+      +'<div class="lbr">'+(medals[i]||(i+1))+'</div>'
+      +'<div class="lbi"><div class="lbn">'+s.name+'</div>'
+      +'<div class="lbm">'+(isDone?'⏱ '+tt:'📝 '+ac+'/20 javob')+'</div></div>'
+      +'<div class="lbs">'+(isDone?sc:ac>0?'~'+sc:'—')+'</div>'
+      +'</div>';
+  });
+  lb.innerHTML=h;
+}
+
+function renderQ(){
+  var ql=document.getElementById('qlist');
+  var all=Object.values(students);
+  var h='';
+  for(var i=0;i<20;i++){
+    var cr=0,wr=0,no=0;
+    all.forEach(function(s){
+      if(!s.answers){no++;return;}
+      var a=s.answers[i];
+      if(a===null||a===undefined) no++;
+      else if(a===QC[i]) cr++;
+      else wr++;
+    });
+    h+='<div class="qrow">'
+      +'<div class="qb">'+(i+1)+'</div>'
+      +'<div><div class="qt">'+QTXT[i]+'</div>'
+      +(all.length>0?'<div class="qst"><span class="qsp c">✅ '+cr+'</span><span class="qsp w">❌ '+wr+'</span><span class="qsp n">⚪ '+no+'</span></div>':'')
+      +'</div><div class="qans">'+L[QC[i]]+'</div></div>';
+  }
+  ql.innerHTML=h;
+}
+
+function stab(name,btn){
+  document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('act');});
+  document.querySelectorAll('.tabp').forEach(function(p){p.classList.remove('act');});
+  btn.classList.add('act');
+  document.getElementById('tabp-'+name).classList.add('act');
+}
+
+renderQ();
+</script>
+</body>
+</html>

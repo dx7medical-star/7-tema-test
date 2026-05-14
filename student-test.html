@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Ámeliy sabaq №7 — Test</title>
+<style>
+:root{--bg:#0a0f1e;--card:#1a2236;--border:#2a3a5c;--accent:#3b82f6;--accent2:#06b6d4;--text:#e2e8f0;--muted:#94a3b8;--green:#22c55e;--red:#ef4444;--yellow:#f59e0b;--r:12px;}
+*{-webkit-box-sizing:border-box;box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow-x:hidden;}
+body{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%;}
+
+.hdr{background:linear-gradient(135deg,#0f172a,#1e3a5f,#0f172a);border-bottom:2px solid var(--border);padding:14px 16px 12px;text-align:center;position:-webkit-sticky;position:sticky;top:0;z-index:999;-webkit-transform:translateZ(0);transform:translateZ(0);}
+.hdr h1{font-weight:700;font-size:16px;color:#fff;}
+.hdr h2{font-weight:700;font-size:13px;color:var(--accent2);margin-top:3px;}
+.hdr h3{font-weight:700;font-size:10px;color:var(--muted);margin-top:2px;letter-spacing:.8px;text-transform:uppercase;}
+.tmrw{display:flex;align-items:center;justify-content:center;margin-top:10px;}
+.tmrb{display:inline-flex;align-items:center;gap:6px;padding:7px 18px;background:rgba(59,130,246,.12);border:1px solid var(--border);border-radius:50px;}
+#tmr{font-family:'Courier New',monospace;font-size:22px;font-weight:700;color:var(--accent2);letter-spacing:2px;min-width:68px;text-align:center;}
+#tmr.warn{color:var(--yellow);animation:blink 1.2s infinite;}
+#tmr.dang{color:var(--red);animation:blink .6s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+#sname{margin-top:6px;font-size:12px;color:var(--muted);}
+
+#ns{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:74vh;padding:20px;}
+.nc{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px 22px;max-width:420px;width:100%;text-align:center;}
+.nc .ico{font-size:46px;margin-bottom:14px;display:block;}
+.nc h2{font-weight:700;font-size:19px;margin-bottom:8px;}
+.nc p{color:var(--muted);font-size:13px;margin-bottom:22px;line-height:1.6;}
+.ni{width:100%;padding:14px 16px;background:#111827;border:2px solid var(--border);border-radius:12px;color:var(--text);font-size:16px;font-family:inherit;outline:none;margin-bottom:14px;-webkit-appearance:none;}
+.ni:focus{border-color:var(--accent);}
+.ni::placeholder{color:var(--muted);}
+.sb{width:100%;padding:15px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:12px;color:#fff;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;-webkit-appearance:none;}
+.sb:active{opacity:.85;}
+#cst{font-size:12px;margin-top:12px;padding:8px 14px;border-radius:8px;background:rgba(255,255,255,.05);}
+#cst.ok{color:var(--green);}
+#cst.err{color:var(--red);}
+#cst.load{color:var(--muted);}
+
+#ts{display:none;padding-bottom:86px;}
+.pnav{display:flex;flex-wrap:wrap;gap:5px;padding:10px 12px;background:#111827;border-bottom:1px solid var(--border);justify-content:center;}
+.qdot{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid var(--border);background:var(--card);color:var(--muted);flex-shrink:0;}
+.qdot.ans{background:var(--green);border-color:var(--green);color:#fff;}
+.qdot.cur{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 2px rgba(59,130,246,.3);}
+.qdot.ans.cur{background:var(--green);border-color:var(--accent);color:#fff;}
+
+.qpage{display:none;padding:14px;}
+.qpage.act{display:block;}
+.qhdr{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.qnum{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700;font-size:12px;padding:5px 12px;border-radius:50px;white-space:nowrap;}
+.qst{color:var(--muted);font-size:12px;}
+.qtxt{font-size:14px;line-height:1.7;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:12px;}
+.opts{display:flex;flex-direction:column;gap:9px;margin-bottom:18px;}
+.ob{display:flex;align-items:flex-start;gap:11px;padding:13px 14px;background:var(--card);border:2px solid var(--border);border-radius:var(--r);cursor:pointer;text-align:left;color:var(--text);font-family:inherit;font-size:14px;line-height:1.5;width:100%;-webkit-appearance:none;}
+.ob:active{background:rgba(59,130,246,.1);}
+.ob.sel{border-color:var(--accent);background:rgba(59,130,246,.12);}
+.ol{font-weight:700;font-size:13px;color:var(--accent2);min-width:18px;margin-top:1px;flex-shrink:0;}
+.nb{display:flex;gap:10px;}
+.nb button{flex:1;padding:12px;border:2px solid var(--border);border-radius:var(--r);background:var(--card);color:var(--text);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;-webkit-appearance:none;}
+.nb button:active{opacity:.8;}
+.nb button.pr{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff;}
+.sflt{position:fixed;bottom:18px;right:14px;z-index:500;}
+.sflt button{padding:12px 20px;background:linear-gradient(135deg,var(--green),#16a34a);border:none;border-radius:50px;color:#fff;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 18px rgba(34,197,94,.5);-webkit-appearance:none;}
+.sflt button:active{opacity:.85;}
+
+#rs{display:none;padding:14px 14px 60px;}
+.rh{text-align:center;padding:26px 14px;background:var(--card);border:1px solid var(--border);border-radius:20px;margin-bottom:18px;}
+.rscore{font-weight:700;font-size:52px;color:var(--green);line-height:1;margin-bottom:6px;}
+.rlbl{font-size:14px;color:var(--muted);margin-bottom:14px;}
+#rname{font-size:15px;font-weight:700;margin-bottom:12px;}
+.rstats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.pill{padding:6px 14px;border-radius:50px;font-size:12px;font-weight:600;}
+.pill.c{background:rgba(34,197,94,.15);color:var(--green);border:1px solid var(--green);}
+.pill.w{background:rgba(239,68,68,.15);color:var(--red);border:1px solid var(--red);}
+.rq{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px;}
+.rqn{font-weight:700;font-size:12px;color:var(--muted);margin-bottom:8px;}
+.rqt{font-size:13px;line-height:1.6;margin-bottom:10px;}
+.ropts{display:flex;flex-direction:column;gap:5px;}
+.ro{padding:8px 11px;border-radius:7px;font-size:13px;border:1.5px solid transparent;display:flex;align-items:center;gap:7px;}
+.ro.ca{background:rgba(34,197,94,.12);border-color:var(--green);color:var(--green);}
+.ro.wa{background:rgba(239,68,68,.12);border-color:var(--red);color:var(--red);}
+.ro.ne{color:var(--muted);}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <h1>Ámeliy sabaq №7.</h1>
+  <h2>Ókpe júregi. Nápes jetispewshiligi.</h2>
+  <h3>Talabalar ushın test sorawları.</h3>
+  <div class="tmrw"><div class="tmrb"><span>⏱</span><span id="tmr">20:00</span></div></div>
+  <div id="sname"></div>
+</div>
+
+<div id="ns">
+  <div class="nc">
+    <span class="ico">📝</span>
+    <h2>Testni boshlash</h2>
+    <p>Ism va familiyangizni kiriting.<br>Sizga <strong>20 daqiqa</strong> vaqt beriladi.</p>
+    <input type="text" id="ni" class="ni" placeholder="Ism va Familiya..." autocomplete="name" autocorrect="off" autocapitalize="words"/>
+    <button class="sb" id="sbtn">▶ Testni Boshlash</button>
+    <div id="cst" class="load">🔄 Ulanmoqda...</div>
+  </div>
+</div>
+
+<div id="ts">
+  <div class="pnav" id="pnav"></div>
+  <div id="qc"></div>
+  <div class="sflt"><button id="subBtn">✅ Topshirish</button></div>
+</div>
+
+<div id="rs">
+  <div class="rh">
+    <div class="rscore" id="rscore"></div>
+    <div class="rlbl">to'g'ri javob</div>
+    <div id="rname"></div>
+    <div class="rstats">
+      <div class="pill c" id="pcc"></div>
+      <div class="pill w" id="pcw"></div>
+    </div>
+  </div>
+  <div id="rdet"></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey:"AIzaSyCqlMkzv6Fs_S7j2Wk7cCg3fwtGRJFPsec",
+  authDomain:"tema-testleri.firebaseapp.com",
+  databaseURL:"https://tema-testleri-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"tema-testleri",
+  storageBucket:"tema-testleri.firebasestorage.app",
+  messagingSenderId:"201642673857",
+  appId:"1:201642673857:web:1395e4d0faad328a94f640"
+});
+var db = firebase.database();
+
+var L=['A','B','C','D'];
+var Q=[
+  {t:"Diffuziya (I), perfuziya (II), ókpe ventilyaciyası (III) terminlerine sáykes anıqlamalardı belgileń.\na. ókpe ventilyaciyasınıń ol yáki bul jerlerindegi hawa hám qan aǵımı kólemleri qatnasınıń beyimlesiwi; b. alveoladan kapillyar qan aǵımına gazlardıń ótiwi hám kerisinshe; c. alveoladaǵı hawadan karbonat angidrittiń shıǵıwı hám kislorodtıń kiriwi.",o:["I-a, II-c, III-b","I-b, II-a, III-c","I-b, II-c, III-a","I-a, II-b, III-c"],c:1},
+  {t:"E.Campbell usınısı boyınsha, dem jetispewshiligi tınısh jaǵdayda arterial qanda kislorodtıń parcial basımı (PaO2) ... (a) hám/yáke CO2 parcial basımı (PaCO2) ... (b) bolǵan jaǵday esaplanadı.",o:["a – 60 mm sın.baǵ.nan joqarı, b – 49 mm sın.baǵ.nan tómen","a – 49 mm sın.baǵ.nan joqarı, b – 60 mm sın.baǵ.nan tómen","a – 49 mm sın.baǵ.nan tómen, b – 60 mm sın.baǵ.nan joqarı","a – 60 mm sın.baǵ.nan tómen, b – 49 mm sın.baǵ.nan joqarı"],c:3},
+  {t:"Dem jetispewshiligi sindromı rawajlanıwında neshe basqısh parıqlanadı?",o:["5","4","3","2"],c:1},
+  {t:"Dem jetispewshiligi keshiwine qaray qanday túrleri parıqlanadı?\n1-júdá ótkir, 2-ótkir, 3-ótkir astı, 4-sozılmalı, 5-jasırın",o:["2,3,4","2,4","2,4,5","1,2,3,4"],c:3},
+  {t:"Qandaǵı gaz quramınıń ózgerislerine qaray dem jetispewshiliginiń formaları (bir neshe juwaptı belgileń).",o:["ventilyacion, gipergapnik","ventilyacion, parenximatoz","parenximatoz, gipoksemik","gipergapnik, gipoksemik"],c:1},
+  {t:"Ventilyacion dem jetispewshiligine tómendegilerden qaysıları xarakterli?\n1. alveolyar giperventilyaciya; 2. alveolyar gipoventilyaciya; 3. dem alıwdıń minutlıq kólemi páseyiwi; 4. dem alıwdıń minutlıq kólemi asıwı; 5. organizmnen CO2 ajralıp shıǵıwınıń kóbeyiwi; 6. organizmnen CO2 ajralıp shıǵıwınıń kemeyiwi; 7. giperkapniya; 8. gipoksemiya.",o:["1,3,5,7,8","1,3,6,8","2,3,6,7,8","2,4,5,7"],c:2},
+  {t:"Nadurıs pikirdi tabıń.",o:["Diffuziya zonasında dem alıw hám jótel waqtında gazlardıń «makroskopik» háreketleri gúzetilmeydi.","Diffuziya zonasında O2 gaziniń diffuziya koefficienti CO2ge qaraǵanda derlik 20 márte joqarı.","Dem alıw waqtında ótkiziwshi jollar (traxeya, bronx, bronxiola hám terminal bronxiolalar) konvekciya zonası dep te ataladı.","Policitemiya, 2-,3-difosfoglicerofosfat koncentraciyası hám júrek minutlıq kóleminiń asıwı dem alıw jetispewshiligi patogenezinde áhmiyetke iye."],c:1},
+  {t:"Klinik-funkcional kórsetkishler boyınsha dem jetispewshiliginiń neshe tipi parqlanadı?",o:["2","3","4","5"],c:0},
+  {t:"Normada (saw adam organizminde) qan plazmasında karbonat angidrid hám bikarbonat muǵdarlarınıń qatnası neshege teń?",o:["1:20","20:1","1:12","12:1"],c:0},
+  {t:"Kislota-silti jaǵdayınıń buzılıw mexanizminiń qaysı túri dem jetispewshiliginde gúzetilmeydi?",o:["respirator alkaloz","respirator bolmaǵan (metabolik) alkaloz","respirator acidoz","respirator bolmaǵan (metabolik) acidoz"],c:1},
+  {t:"Sozılmalı dem jetispewshiliginiń keshiwi boyınsha neshe dárejesi bar?",o:["2","3","4","5"],c:1},
+  {t:"Ótkir dem jetispewshiliginiń neshe basqıshı parıqlanadı?",o:["2","3","4","5"],c:2},
+  {t:"Miy óspeleri hám jaraqatları, miyde qan aylanıwınıń ótkir buzılısları, neyroinfekciya, awır dem jetispewshiligi nátiyjesinde júz beretuǵın bas miy hám dem alıw orayınıń shuqır gipoksiyasında gúzetiletuǵın patologiyalıq dem alıw túrine xarakterli belgini tabıń.",o:["Shuqır shawqımlı tezlesken dem alıwdıń bolıwı","Dem alıw iskerliginiń áste-aqırın kúsheyiwi hám arada qısqa apnoe dáwirleri bolıwı, jáne áste páseyiwi","PaCO2 hám H+ ionları koncentraciyasına sezgir esaplanǵan bas miy ventral bólimindegi xemoreceptorlardıń páseyiwine baylanıslı","Dem alıw iskerliginiń dáwirlik 10-30 sek. dawamında toqtap qalıwı hám jáne qısqa múddetke tikleniwi"],c:3},
+  {t:"Ótkir dem jetispewshiligi bolǵan nawqaslarǵa eufillin dáslep qanday dozada buyırıladı?",o:["6 mg/kg","10-30 mg/kg","2,5 mg/kg","0,3 mg/kg"],c:0},
+  {t:"Ventilyacion-perfuzion qatnastı muwapıqlastırıw maqsetinde qollanılmaydı.",o:["Vektorian","Almitrin","Sito-mak","Doksopram"],c:0},
+  {t:"Ótkir ókpeli júrektiń sozılmalı túrinen parqı",o:["hápte, aylar ishinde rawajlanıp, onıń tiykarında ókpe arteriyasında basımnıń áste-aqırın asıwı jatadı.","ókpe arterial gipertenziyası hám oń qarınsha gipertrofiyası anıqlanadı.","oń qarınshanıń sistolik disfunkciyası hám onıń jetispewshiligi anıqlanadı.","oń qarınsha gipertrofiyası anıqlanbaydı."],c:3},
+  {t:"Ókpe arteriyasındaǵı sistolik basımnıń ... mm.sın.baǵ.nan joqarı kóteriliwi kishi qan aylanıw sisteması gipertenziyasına tán belgi esaplanadı.",o:["30","18","21","12"],c:0},
+  {t:"Ókpeli júrektiń etiologiyası (a), keshiwi (b) hám basqıshı (c) boyınsha túrleri?",o:["a-3, b-2, c-3","a-3, b-3, c-2","a-3, b-2, c-2","a-3, b-3, c-3"],c:1},
+  {t:"Sozılmalı ókpeli júrektiń kompensaciya (I), dekompensaciya (II) basqıshlarına xarakterli auskultativ belgilerdi belgileń.\na. ókpe arteriyası ústinde II ton akcenti; b. Grexem-Still diastolik shawqımı; c. xanjar tárizli ósimte átirapında sistolik shawqım; d. úsh qaqpaqlı klapan ústinde I ton kúsheyiwi; e. júrek shoqqısında sistolik shawqım",o:["I-a,b,e, II-c,d","I-a,c,e, II-a,b,d","I-a,b,c, II-d,e","I-a,b,d, II-a,c,e"],c:3},
+  {t:"Sozılmalı ókpeli júrekti emlewde tańlaw preparatı.",o:["Nitratlar","Bronxolitikler","AAFI","Kalciy antagonistleri"],c:1}
+];
+
+var name='',ans=[],cq=0,ti=null,tl=20*60,done=false,startTime=null,sRef=null;
+for(var _=0;_<20;_++) ans.push(null);
+
+function pad(n){return n<10?'0'+n:String(n);}
+
+// Firebase ulanish holati
+db.ref('.info/connected').on('value',function(snap){
+  var el=document.getElementById('cst');
+  if(snap.val()===true){
+    el.textContent='✅ Ulandi — Testni boshlashingiz mumkin!';
+    el.className='ok';
+  } else {
+    el.textContent='⚠️ Ulanmadi — Internetni tekshiring';
+    el.className='err';
+  }
+});
+
+function push(){
+  if(!sRef) return;
+  var ac=0; for(var k=0;k<ans.length;k++){if(ans[k]!==null)ac++;}
+  sRef.set({
+    name:name, answers:ans.slice(), currentQ:cq,
+    timeLeft:tl, answeredCount:ac,
+    timestamp:Date.now(), done:done
+  });
+}
+
+function go(){
+  var inp=document.getElementById('ni');
+  name=inp.value.replace(/^\s+|\s+$/g,'');
+  if(!name||name.length<2){
+    inp.style.borderColor='#ef4444';
+    setTimeout(function(){inp.style.borderColor='';},1500);
+    inp.focus(); return;
+  }
+  var safeKey=name.replace(/[.#$\[\]/\s]/g,'_');
+  sRef=db.ref('ameliy7/students/'+safeKey);
+  startTime=Date.now();
+  document.getElementById('ns').style.display='none';
+  document.getElementById('ts').style.display='block';
+  document.getElementById('sname').textContent='👤 '+name;
+  bpnav(); bq(); sq(0); stmr();
+  push();
+}
+
+function bpnav(){
+  var nav=document.getElementById('pnav'); nav.innerHTML='';
+  for(var i=0;i<20;i++){
+    (function(x){
+      var d=document.createElement('div');
+      d.className='qdot'+(x===0?' cur':''); d.id='d'+x; d.textContent=x+1;
+      d.addEventListener('click',function(){sq(x);});
+      d.addEventListener('touchend',function(e){e.preventDefault();sq(x);});
+      nav.appendChild(d);
+    })(i);
+  }
+}
+
+function bq(){
+  var c=document.getElementById('qc'); c.innerHTML='';
+  for(var i=0;i<Q.length;i++){
+    (function(x){
+      var q=Q[x];
+      var pg=document.createElement('div');
+      pg.className='qpage'+(x===0?' act':''); pg.id='qp'+x;
+      var od=document.createElement('div'); od.className='opts';
+      for(var oi=0;oi<q.o.length;oi++){
+        (function(ox){
+          var b=document.createElement('button'); b.type='button';
+          b.className='ob'; b.id='o'+x+'_'+ox;
+          b.innerHTML='<span class="ol">'+L[ox]+'</span><span>'+q.o[ox]+'</span>';
+          b.addEventListener('click',function(){sa(x,ox);});
+          od.appendChild(b);
+        })(oi);
+      }
+      var nd=document.createElement('div'); nd.className='nb';
+      if(x>0){
+        var pb=document.createElement('button'); pb.type='button'; pb.textContent='← Aldıńǵı';
+        (function(n){pb.addEventListener('click',function(){sq(n);});})(x-1);
+        nd.appendChild(pb);
+      }
+      var nb2=document.createElement('button'); nb2.type='button'; nb2.className='pr';
+      if(x<19){
+        nb2.textContent='Keyingisi →';
+        (function(n){nb2.addEventListener('click',function(){sq(n);});})(x+1);
+      } else {
+        nb2.textContent='✅ Topshirish';
+        nb2.addEventListener('click',csub);
+      }
+      nd.appendChild(nb2);
+      var hd=document.createElement('div'); hd.className='qhdr';
+      hd.innerHTML='<span class="qnum">Soraw '+(x+1)+'/20</span><span class="qst" id="qs'+x+'"></span>';
+      var qt=document.createElement('div'); qt.className='qtxt';
+      qt.innerHTML=q.t.replace(/\n/g,'<br>');
+      pg.appendChild(hd); pg.appendChild(qt); pg.appendChild(od); pg.appendChild(nd);
+      c.appendChild(pg);
+    })(i);
+  }
+}
+
+function sq(x){
+  document.querySelectorAll('.qpage').forEach(function(p){p.classList.remove('act');});
+  document.querySelectorAll('.qdot').forEach(function(d){d.classList.remove('cur');});
+  document.getElementById('qp'+x).classList.add('act');
+  document.getElementById('d'+x).classList.add('cur');
+  cq=x;
+  var ac=0; for(var k=0;k<ans.length;k++){if(ans[k]!==null)ac++;}
+  var se=document.getElementById('qs'+x); if(se)se.textContent=ac+'/20 javob berildi';
+  try{document.getElementById('d'+x).scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});}catch(e){}
+  push();
+}
+
+function sa(qi,oi){
+  ans[qi]=oi;
+  for(var i=0;i<4;i++){var b=document.getElementById('o'+qi+'_'+i);if(b)b.classList.toggle('sel',i===oi);}
+  var d=document.getElementById('d'+qi); if(d)d.classList.add('ans');
+  var ac=0; for(var k=0;k<ans.length;k++){if(ans[k]!==null)ac++;}
+  var se=document.getElementById('qs'+qi); if(se)se.textContent=ac+'/20 javob berildi';
+  push();
+}
+
+function stmr(){
+  ti=setInterval(function(){
+    tl--; utmr();
+    if(tl%20===0) push();
+    if(tl<=0){clearInterval(ti);sub();}
+  },1000);
+}
+
+function utmr(){
+  var m=Math.floor(tl/60),s=tl%60;
+  var el=document.getElementById('tmr');
+  el.textContent=pad(m)+':'+pad(s);
+  el.className=tl<=60?'dang':tl<=300?'warn':'';
+}
+
+function csub(){
+  var u=0; for(var i=0;i<ans.length;i++){if(ans[i]===null)u++;}
+  if(u>0&&!confirm(u+" ta savol javobsiz qoldi.\nTestni topshirasizmi?")) return;
+  sub();
+}
+
+function sub(){
+  if(done)return; done=true; clearInterval(ti);
+  document.getElementById('ts').style.display='none';
+  document.getElementById('rs').style.display='block';
+  var cr=0,wr=0,tt=Math.floor((Date.now()-startTime)/1000);
+  for(var i=0;i<ans.length;i++){
+    if(ans[i]===Q[i].c)cr++;
+    else if(ans[i]!==null)wr++;
+  }
+  var ac=0; for(var k=0;k<ans.length;k++){if(ans[k]!==null)ac++;}
+  if(sRef) sRef.set({name:name,answers:ans.slice(),currentQ:cq,timeLeft:tl,answeredCount:ac,timestamp:Date.now(),done:true,correct:cr,wrong:wr,timeTaken:tt});
+  document.getElementById('rscore').textContent=cr+'/20';
+  document.getElementById('rname').textContent=name;
+  document.getElementById('pcc').textContent="✅ "+cr+" to'g'ri";
+  document.getElementById('pcw').textContent='❌ '+wr+' xato';
+  var h='';
+  for(var qi=0;qi<Q.length;qi++){
+    var q=Q[qi],ua=ans[qi],ok=ua===q.c;
+    var st2=ua===null?'⚪ Javob berilmadi':(ok?"✅ To'g'ri":'❌ Xato');
+    var opts='';
+    for(var oi=0;oi<q.o.length;oi++){
+      var cls='ne',ico='';
+      if(oi===q.c){cls='ca';ico='✅ ';}
+      else if(oi===ua&&!ok){cls='wa';ico='❌ ';}
+      opts+='<div class="ro '+cls+'">'+ico+'<span>'+L[oi]+'. '+q.o[oi]+'</span></div>';
+    }
+    h+='<div class="rq"><div class="rqn">Soraw '+(qi+1)+' — '+st2+'</div><div class="rqt">'+q.t.replace(/\n/g,'<br>')+'</div><div class="ropts">'+opts+'</div></div>';
+  }
+  document.getElementById('rdet').innerHTML=h;
+  window.scrollTo(0,0);
+}
+
+document.getElementById('sbtn').addEventListener('click',go);
+document.getElementById('subBtn').addEventListener('click',csub);
+document.getElementById('ni').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+</script>
+</body>
+</html>
